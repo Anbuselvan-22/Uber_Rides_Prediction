@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Uber Rides Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+    <div class="card">
+        <h1>🚗 Uber Weekly Rides</h1>
+        <p class="subtitle">ML-based demand prediction</p>
+
+        <form action="/predict" method="post">
+
+            <div class="input-group">
+                <label>Price per Week</label>
+                <input type="number" name="priceperweek" placeholder="e.g. 25" required>
+            </div>
+
+            <div class="input-group">
+                <label>Population</label>
+                <input type="number" name="population" placeholder="e.g. 1700000" required>
+            </div>
+
+            <div class="input-group">
+                <label>Monthly Income</label>
+                <input type="number" name="monthlyincome" placeholder="e.g. 10570" required>
+            </div>
+
+            <div class="input-group">
+                <label>Avg Parking / Month</label>
+                <input type="number" name="avgparking" placeholder="e.g. 80" required>
+            </div>
+
+            <button type="submit">Predict Demand</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <span>📊 Prediction</span>
+            <h2>{{ prediction }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
